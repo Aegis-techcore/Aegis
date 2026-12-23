@@ -82,11 +82,11 @@ test('calculator estimates are deterministic across all project sizes and servic
   }
 });
 
-test('existing Hemsidor mobile link has a working destination in the services catalogue', async () => {
+test('Hemsidor is removed from navigation while legacy bookmarks still redirect to services', async () => {
   const header = await read('app/components/Header.jsx');
   const redirect = await read('app/hemsidor/page.jsx');
   const services = await read('app/tjanster/page.jsx');
-  assert.match(header, /\["\/hemsidor", "Hemsidor"\]/);
+  assert.doesNotMatch(header, /\["\/hemsidor", "Hemsidor"\]/);
   assert.match(redirect, /redirect\('\/tjanster\?service=fullstack'\)/);
   assert.match(services, /new URLSearchParams\(window\.location\.search\)\.get\("service"\)/);
 });
