@@ -1,20 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import LogoLink from "./LogoLink";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-brand-border bg-brand-bg/85 backdrop-blur-md">
+    <header className="aegis-header sticky top-0 z-50 w-full border-b border-brand-border bg-brand-bg/85 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           <LogoLink showSlogan />
 
-          <nav className="hidden xl:flex items-center gap-2 text-sm font-bold">
+          <nav aria-label="Huvudmeny" className="aegis-header__nav hidden xl:flex items-center gap-2 text-sm font-bold">
             <a
               href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
               className="rounded-xl px-3 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Hem
@@ -22,6 +25,7 @@ export default function Header() {
 
             <a
               href="/tjanster"
+              aria-current={pathname === "/tjanster" ? "page" : undefined}
               className="rounded-xl px-3 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Tjänster
@@ -29,6 +33,7 @@ export default function Header() {
 
             <a
               href="/kalkylator"
+              aria-current={pathname === "/kalkylator" ? "page" : undefined}
               className="rounded-xl px-3 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Kalkylator
@@ -36,6 +41,7 @@ export default function Header() {
 
             <a
               href="/abonnemang"
+              aria-current={pathname === "/abonnemang" ? "page" : undefined}
               className="rounded-xl px-3 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Abonnemang
@@ -43,6 +49,7 @@ export default function Header() {
 
             <a
               href="/om-oss"
+              aria-current={pathname === "/om-oss" ? "page" : undefined}
               className="rounded-xl px-3 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Om oss
@@ -50,6 +57,7 @@ export default function Header() {
 
             <a
               href="/kontakt"
+              aria-current={pathname === "/kontakt" ? "page" : undefined}
               className="rounded-xl px-4 py-2 text-brand-muted transition hover:bg-white/5 hover:text-white"
             >
               Kontakt
@@ -59,6 +67,7 @@ export default function Header() {
           <div className="hidden xl:flex items-center gap-3">
             <a
               href="/bli-medlem"
+              aria-current={pathname === "/bli-medlem" ? "page" : undefined}
               className="rounded-xl border border-brand-border px-4 py-2 text-sm font-bold text-white transition hover:border-brand-primary hover:text-brand-primary"
             >
               Bli medlem
@@ -66,6 +75,7 @@ export default function Header() {
 
             <a
               href="/kund"
+              aria-current={pathname === "/kund" ? "page" : undefined}
               className="rounded-xl bg-brand-primary px-4 py-2 text-sm font-black text-brand-bg shadow-lg shadow-brand-glow transition hover:bg-brand-primary-hover"
             >
               Kundportal
@@ -84,13 +94,12 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <nav className="mt-4 rounded-2xl border border-brand-border bg-slate-950/95 p-4 shadow-xl shadow-brand-glow/10 xl:hidden">
+          <nav aria-label="Mobilmeny" className="aegis-mobile-menu mt-4 rounded-2xl border border-brand-border bg-slate-950/95 p-4 shadow-xl shadow-brand-glow/10 xl:hidden">
             <div className="flex flex-col gap-2 text-sm font-bold">
               {[
                 ["/", "Hem"],
                 ["/tjanster", "Tjänster"],
                 ["/kalkylator", "Projektkalkylator"],
-                ["/hemsidor", "Hemsidor"],
                 ["/abonnemang", "Abonnemang"],
                 ["/om-oss", "Om oss"],
                 ["/kontakt", "Kontakt"],
@@ -98,6 +107,7 @@ export default function Header() {
                 <a
                   key={href}
                   href={href}
+                  aria-current={pathname === href ? "page" : undefined}
                   onClick={() => setIsMenuOpen(false)}
                   className="rounded-xl px-4 py-3 text-brand-muted transition hover:bg-white/5 hover:text-white"
                 >

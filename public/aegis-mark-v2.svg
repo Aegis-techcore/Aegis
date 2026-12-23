@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="216" viewBox="0 0 256 216">
+  <title>Aegis</title>
+  <defs>
+    <linearGradient id="alloy" x1="20" y1="8" x2="221" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f8fdff"/>
+      <stop offset=".37" stop-color="#e4f6ff"/>
+      <stop offset=".72" stop-color="#a8e8f7"/>
+      <stop offset="1" stop-color="#87b7f4"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#alloy)" d="M9 200 116 14h24L45 179h24L152 35l95 165h-72l-36-62 13-21 36 62h24L152 76 81 200Z"/>
+  <path fill="none" stroke="#f8fdff" stroke-opacity=".48" stroke-width=".65" stroke-linejoin="round" d="M9 200 116 14h24L45 179h24L152 35l95 165h-72l-36-62 13-21 36 62h24L152 76 81 200Z"/>
+</svg>

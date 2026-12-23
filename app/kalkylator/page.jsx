@@ -172,7 +172,7 @@ export default function KalkylatorPage() {
   };
 
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="kalkylator" className="min-h-screen bg-brand-bg text-white">
       <Header />
 
       <section
@@ -201,7 +201,7 @@ export default function KalkylatorPage() {
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
             {/* Vänster: val */}
-            <div className="glass-effect flex flex-col gap-8 rounded-3xl p-6 sm:p-8">
+            <div data-motion="rise" className="glass-effect flex flex-col gap-8 rounded-3xl p-6 sm:p-8">
               <div>
                 <h2 className="mb-4 text-lg font-bold text-white">
                   1. Ungefärlig projektstorlek

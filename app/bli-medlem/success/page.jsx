@@ -59,7 +59,7 @@ export default function MembershipSuccessPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-20 text-white">
+    <main data-aegis-page="bli-medlem-success" className="min-h-screen bg-slate-950 px-4 py-20 text-white">
       <div className="mx-auto max-w-xl rounded-3xl border border-brand-border bg-slate-900/80 p-8 text-center">
         <h1 className="text-3xl font-black">
           {state.loading

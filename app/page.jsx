@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import { useState } from 'react';
 import ChatbotWidget from './components/ChatbotWidget';
 import LogoLink from './components/LogoLink';
+import HeroAtmosphere, { HeroOrbit, SectionAtmosphere } from './components/HeroAtmosphere';
 import {
   ShieldIcon,
   BrainIcon,
@@ -77,45 +78,44 @@ export default function Page() {
 
   const activeBrand = brand;
   const ActiveBrandIcon = activeBrand.icon;
+  const sloganLines = activeBrand.slogan.match(/[^.]+(?:\.\s*|$)/g) || [activeBrand.slogan];
 
   return (
-    <div className="min-h-screen flex flex-col font-display text-white selection:bg-brand-primary selection:text-brand-bg transition-colors duration-500">
+    <div data-aegis-page="home" className="aegis-home min-h-screen flex flex-col font-display text-white selection:bg-brand-primary selection:text-brand-bg transition-colors duration-500">
 
     <Header />
     
       {/* Hero Section */}
       <section
         id="top"
+        data-scroll-scene="hero"
         data-chat-section="top"
-        className="relative pt-12 pb-24 overflow-hidden border-b border-brand-border"
+        className="aegis-hero relative overflow-hidden border-b border-brand-border"
       >
-        {/* Dynamic decorative vectors */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none opacity-40 mix-blend-screen"
-          style={{ backgroundImage: "var(--hero-pattern)" }}
-        ></div>
+        <HeroAtmosphere />
+        <div className="aegis-hero__container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 animate-slide-up">
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-6">
+          <div className="aegis-hero__layout grid grid-cols-1 items-center">
 
             {/* TEXT */}
-            <div className="text-center lg:text-left">
+            <div className="aegis-hero__copy text-center lg:text-left">
 
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 border border-brand-border text-brand-primary mb-8 text-sm font-semibold tracking-wide">
+              <div className="aegis-hero__eyebrow inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-primary/10 border border-brand-border text-brand-primary mb-8 text-sm font-semibold tracking-wide">
                 <ActiveBrandIcon className="w-4 h-4" />
                 <span>KVALITET • SÄKERHET • INNOVATION</span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight text-white">
-                {activeBrand.slogan}
+              <h1 className="aegis-hero__title font-extrabold text-white">
+                {sloganLines.map((line, index) => (
+                  <span className="aegis-hero__line" key={line} style={{ "--line-index": index }}><span>{line}</span></span>
+                ))}
               </h1>
 
-              <p className="mt-8 text-lg sm:text-xl text-brand-muted max-w-2xl leading-relaxed font-light">
+              <p className="aegis-hero__description mt-8 text-lg sm:text-xl text-brand-muted max-w-2xl leading-relaxed font-light">
                 {activeBrand.description}
               </p>
 
-              <div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
+              <div className="aegis-hero__actions mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
                 <a
                   href="/kalkylator"
                   className="px-8 py-4 rounded-xl font-bold bg-brand-primary text-brand-bg hover:bg-brand-primary-hover shadow-lg shadow-brand-glow transition-all duration-300 hover:scale-[1.03] active:scale-95"
@@ -140,21 +140,23 @@ export default function Page() {
 
             </div>
 
-            {/* LOGO */}
-            <div className="relative flex justify-center lg:justify-end">
-
-              <div className="absolute -inset-8 rounded-full bg-cyan-400/30 blur-[90px] animate-logo-glow"></div>
-
-              <div className="relative overflow-hidden rounded-[30px] shadow-2xl shadow-brand-glow animate-logo-reveal">
-
-                <img
-                  src="/aegis-hero-logo.png"
-                  alt="Aegis logo"
-                  className="w-[340px] lg:w-[420px] rounded-[30px] object-cover scale-105"
-                />
-
+            {/* Refined, transparent version of the original Aegis monogram. */}
+            <div className="aegis-hero__art">
+              <div className="aegis-hero__art-motion">
+                <HeroOrbit />
+                <div className="aegis-hero__logo">
+                  <div className="aegis-hero__logo-reveal">
+                    <img
+                      src="/aegis-mark-v2.svg"
+                      alt="Aegis logo"
+                      width={256}
+                      height={216}
+                      className="aegis-hero__image"
+                      fetchPriority="high"
+                    />
+                  </div>
+                </div>
               </div>
-
             </div>
 
           </div>
@@ -163,9 +165,10 @@ export default function Page() {
       </section>
 
       {/* Why Choose Aegis */}
-      <section id="why-aegis" className="py-20 border-b border-brand-border">
+      <section id="why-aegis" data-scroll-scene="benefits" className="aegis-section aegis-benefits border-b border-brand-border">
+        <SectionAtmosphere variant="benefits" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center mb-14">
+          <div data-motion="heading" className="aegis-section-heading mx-auto max-w-3xl text-center mb-14">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Varför välja Aegis?
             </h2>
@@ -178,7 +181,7 @@ export default function Page() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="aegis-benefits__grid grid grid-cols-1 gap-6 md:grid-cols-2">
             {[
               {
                 icon: '🛡️',
@@ -223,7 +226,9 @@ export default function Page() {
               return (
                 <div
                   key={item.title}
-                  className="group rounded-3xl border border-brand-border bg-slate-950/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 hover:shadow-xl hover:shadow-brand-glow/10"
+                  data-motion="card"
+                  style={{ "--motion-delay": `${(index % 3) * 90}ms` }}
+                  className="aegis-feature-card group rounded-3xl border border-brand-border bg-slate-950/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 hover:shadow-xl hover:shadow-brand-glow/10"
                 >
                   <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-border bg-brand-primary/10 text-brand-primary ring-1 ring-white/5 transition duration-300 group-hover:scale-110 group-hover:border-brand-primary group-hover:bg-brand-primary group-hover:text-brand-bg group-hover:shadow-lg group-hover:shadow-brand-glow/25">
                     <ItemIcon className="h-7 w-7" />
@@ -244,10 +249,11 @@ export default function Page() {
       </section>
 
       {/* Project Process */}
-      <section id="process" className="py-20 border-b border-brand-border">
+      <section id="process" data-scroll-scene="process" className="aegis-section aegis-process border-b border-brand-border">
+        <SectionAtmosphere variant="process" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          <div className="mx-auto max-w-3xl text-center mb-16">
+          <div data-motion="heading" className="aegis-section-heading mx-auto max-w-3xl text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
               Så går ett projekt till
             </h2>
@@ -259,7 +265,8 @@ export default function Page() {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+          <div className="aegis-process__grid grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+            <div className="aegis-process__track" aria-hidden="true"><i /></div>
 
             {[
               {
@@ -302,11 +309,13 @@ export default function Page() {
                 title: "Support",
                 text: "Vi finns kvar även efter leverans och hjälper till med support, förbättringar och vidareutveckling."
               }
-            ].map((step) => (
+            ].map((step, index) => (
 
               <div
                 key={step.number}
-                className="group rounded-3xl border border-brand-border bg-slate-950/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 hover:shadow-xl hover:shadow-brand-glow/10"
+                data-motion="step"
+                style={{ "--motion-delay": `${(index % 4) * 75}ms` }}
+                className="aegis-step-card group rounded-3xl border border-brand-border bg-slate-950/55 p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 hover:shadow-xl hover:shadow-brand-glow/10"
               >
 
                 <div className="text-4xl font-black text-brand-primary">
@@ -327,7 +336,7 @@ export default function Page() {
 
           </div>
 
-          <div className="mt-14 rounded-3xl border border-brand-primary/30 bg-brand-primary/10 p-8">
+          <div data-motion="rise" className="aegis-information mt-14 rounded-3xl border border-brand-primary/30 bg-brand-primary/10 p-8">
 
             <h3 className="text-2xl font-black text-white">
               Viktig information
@@ -359,10 +368,11 @@ export default function Page() {
       </section>
 
       {/* Contact / Inquiry Form */}
-      <section id="contact" data-chat-section="contact" className="relative overflow-hidden border-t border-brand-border bg-[radial-gradient(circle_at_12%_88%,rgba(6,182,212,0.20),transparent_34%),linear-gradient(135deg,#020617_0%,#07111f_52%,#020617_100%)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section id="contact" data-scroll-scene="contact" data-chat-section="contact" className="aegis-section aegis-contact relative overflow-hidden border-t border-brand-border bg-[radial-gradient(circle_at_12%_88%,rgba(6,182,212,0.20),transparent_34%),linear-gradient(135deg,#020617_0%,#07111f_52%,#020617_100%)] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <SectionAtmosphere variant="contact" />
         <div className="absolute inset-x-0 bottom-0 h-44 bg-brand-primary/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_500px]">
-          <div className="max-w-2xl">
+          <div data-motion="rise" className="max-w-2xl">
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-primary/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-brand-primary">
               <ActiveBrandIcon className="h-4 w-4" />
               Aegis konsultation
@@ -389,7 +399,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-brand-border bg-slate-950/85 p-5 shadow-2xl shadow-brand-glow/20 backdrop-blur-xl sm:p-6">
+          <div data-motion="rise" className="aegis-form rounded-3xl border border-brand-border bg-slate-950/85 p-5 shadow-2xl shadow-brand-glow/20 backdrop-blur-xl sm:p-6">
             {formSubmitted ? (
               <div className="flex min-h-[520px] flex-col items-center justify-center text-center animate-fade-in">
                 <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">

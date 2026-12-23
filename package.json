@@ -15,7 +15,7 @@
   "author": "",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "port=8000; while lsof -nP -iTCP:$port -sTCP:LISTEN >/dev/null 2>&1; do port=$((port+1)); done; next dev --port \"$port\"",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
@@ -32,7 +32,7 @@
     "@tailwindcss/postcss": "^4.3.1",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
-    "next": "^16.3.6",
+    "next": "^16.5.3",
     "postgres": "^3.4.9",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",

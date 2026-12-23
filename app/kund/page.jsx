@@ -163,7 +163,7 @@ export default function CustomerPortalPage() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 text-white">
+      <main data-aegis-page="kund" className="flex min-h-screen items-center justify-center bg-brand-bg px-4 text-white">
         <p className="text-brand-muted">Laddar kundportal...</p>
       </main>
     );
@@ -171,7 +171,7 @@ export default function CustomerPortalPage() {
 
   if (!customer) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.18),transparent_38%),#020617] px-4 py-10 text-white">
+      <main data-aegis-page="kund" className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.18),transparent_38%),#020617] px-4 py-10 text-white">
         <form onSubmit={handleLogin} className="w-full max-w-md rounded-3xl border border-brand-border bg-slate-950/85 p-8 shadow-2xl shadow-brand-glow/20">
           <LogoLink variant="admin" className="mb-6" />
           <h1 className="text-3xl font-black tracking-tight">Kundportal</h1>
@@ -207,7 +207,7 @@ export default function CustomerPortalPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <main data-aegis-page="kund" className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col gap-5 border-b border-brand-border pb-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">

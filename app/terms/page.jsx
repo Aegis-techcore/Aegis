@@ -101,7 +101,7 @@ const sectionsEn = [
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.18),transparent_35%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <main data-aegis-page="terms" className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(6,182,212,0.18),transparent_35%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <LogoLink className="mb-10" />
 

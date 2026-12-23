@@ -2,7 +2,7 @@ import LogoLink from "./LogoLink";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-brand-border bg-brand-bg px-4 py-12 text-brand-muted sm:px-6 lg:px-8">
+    <footer className="aegis-footer border-t border-brand-border bg-brand-bg px-4 py-12 text-brand-muted sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div>

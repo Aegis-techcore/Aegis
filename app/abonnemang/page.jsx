@@ -27,7 +27,7 @@ export default function AbonnemangPage() {
   );
 
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="abonnemang" className="min-h-screen bg-brand-bg text-white">
       <Header />
 
       {/* Maintenance Subscriptions */}
@@ -78,7 +78,7 @@ export default function AbonnemangPage() {
           </div>
 
           {/* Selected subscription */}
-          <div className="mt-8 rounded-3xl border border-brand-primary/30 bg-slate-950/75 p-6 shadow-2xl shadow-brand-glow/10 sm:p-8">
+          <div data-motion="rise" className="mt-8 rounded-3xl border border-brand-primary/30 bg-slate-950/75 p-6 shadow-2xl shadow-brand-glow/10 sm:p-8">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-2xl">
                 <p className="text-xs font-black uppercase tracking-[0.24em] text-brand-primary">
@@ -167,7 +167,7 @@ export default function AbonnemangPage() {
 
           {/* Services and extra work */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="rounded-3xl border border-brand-border bg-slate-950/55 p-6 sm:p-8">
+            <div data-motion="rise" className="rounded-3xl border border-brand-border bg-slate-950/55 p-6 sm:p-8">
               <h2 className="text-2xl font-black text-white">
                 Vad kan vi hjälpa dig med?
               </h2>
@@ -194,7 +194,7 @@ export default function AbonnemangPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-brand-primary/30 bg-brand-primary/10 p-6 sm:p-8">
+            <div data-motion="rise" className="rounded-3xl border border-brand-primary/30 bg-brand-primary/10 p-6 sm:p-8">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-brand-border bg-brand-bg/60 text-brand-primary">
                 <SparklesIcon className="h-6 w-6" />
               </div>

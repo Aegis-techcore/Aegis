@@ -26,7 +26,7 @@ export default function CookieBanner() {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 z-[9999] mx-auto max-w-4xl rounded-3xl border border-brand-border bg-slate-950/95 p-5 text-white shadow-2xl shadow-brand-glow backdrop-blur-xl">
+    <div className="aegis-cookie fixed bottom-4 left-4 right-4 z-[9999] mx-auto max-w-4xl rounded-3xl border border-brand-border bg-slate-950/95 p-5 text-white shadow-2xl shadow-brand-glow backdrop-blur-xl">
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div>
           <h3 className="text-lg font-black">Vi använder cookies</h3>

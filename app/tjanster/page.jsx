@@ -1,6 +1,6 @@
 "use client";
 import Footer from "../components/Footer";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import { services } from "./services.js";
 import {
@@ -12,8 +12,15 @@ import {
 export default function TjansterPage() {
   const [activeTab, setActiveTab] = useState("programming");
 
+  useEffect(() => {
+    const selected = new URLSearchParams(window.location.search).get("service");
+    if (services.some((service) => service.id === selected)) {
+      setActiveTab(selected);
+    }
+  }, []);
+
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="tjanster" className="min-h-screen bg-brand-bg text-white">
       <Header />
 
       <section className="border-b border-brand-border py-20">
@@ -35,7 +42,7 @@ export default function TjansterPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="flex flex-col gap-2 lg:col-span-5">
+            <div data-motion="rise" className="flex flex-col gap-2 lg:col-span-5">
               {services.map((service) => {
                 const TabIcon = service.icon;
                 const isActive = activeTab === service.id;

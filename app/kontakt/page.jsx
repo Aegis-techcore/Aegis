@@ -92,7 +92,7 @@ export default function KontaktPage() {
   };
 
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="kontakt" className="min-h-screen bg-brand-bg text-white">
       <Header />
 
       <section
@@ -205,7 +205,7 @@ export default function KontaktPage() {
           </div>
 
           {/* Formulär */}
-          <div className="rounded-3xl border border-brand-border bg-slate-950/85 p-5 shadow-2xl shadow-brand-glow/20 backdrop-blur-xl sm:p-7">
+          <div data-motion="rise" className="aegis-form rounded-3xl border border-brand-border bg-slate-950/85 p-5 shadow-2xl shadow-brand-glow/20 backdrop-blur-xl sm:p-7">
             {formSubmitted ? (
               <div className="flex min-h-[590px] flex-col items-center justify-center text-center animate-fade-in">
                 <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">

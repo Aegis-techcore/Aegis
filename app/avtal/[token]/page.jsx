@@ -88,14 +88,14 @@ export default function AgreementPage() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 text-white">
+      <main data-aegis-page="avtal-token" className="flex min-h-screen items-center justify-center bg-brand-bg px-4 text-white">
         <p className="text-brand-muted">Laddar avtal...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <main data-aegis-page="avtal-token" className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <header className="flex flex-col gap-5 border-b border-brand-border pb-8 sm:flex-row sm:items-center sm:justify-between">
           <LogoLink showSlogan />

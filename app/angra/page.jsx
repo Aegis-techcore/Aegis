@@ -71,7 +71,7 @@ export default function WithdrawalPage() {
   };
 
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="angra" className="min-h-screen bg-brand-bg text-white">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
         <LogoLink className="mb-10" />
 

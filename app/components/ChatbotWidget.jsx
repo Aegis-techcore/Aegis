@@ -359,11 +359,11 @@ export default function ChatbotWidget() {
     : 'Gratis AI-läge redo';
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="aegis-chat fixed bottom-5 right-5 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {isOpen && (
         <section
           aria-label="Aegis AI-chatbot"
-          className="w-[calc(100vw-2.5rem)] max-w-[390px] overflow-hidden rounded-2xl border border-brand-border bg-slate-950/95 shadow-2xl shadow-brand-glow/25 backdrop-blur-xl animate-fade-in"
+          className="aegis-chat__panel w-[calc(100vw-2.5rem)] max-w-[390px] overflow-hidden rounded-2xl border border-brand-border bg-slate-950/95 shadow-2xl shadow-brand-glow/25 backdrop-blur-xl animate-fade-in"
         >
           <div className="flex items-center justify-between border-b border-brand-border bg-white/[0.03] px-4 py-3">
             <div className="flex items-center gap-3">
@@ -387,7 +387,7 @@ export default function ChatbotWidget() {
             </button>
           </div>
 
-          <div className="h-[360px] overflow-y-auto px-4 py-4">
+          <div className="aegis-chat__messages h-[360px] overflow-y-auto px-4 py-4">
             <div className="space-y-3">
               {messages.map((message, index) => {
                 const isAssistant = message.role === 'assistant';
