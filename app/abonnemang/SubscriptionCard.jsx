@@ -19,7 +19,8 @@ export default function SubscriptionCard({
           onSelect(plan.name);
         }
       }}
-      className={`group relative flex h-full cursor-pointer flex-col rounded-3xl border p-5 text-left outline-none transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 focus-visible:border-brand-primary focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
+      data-motion="rise"
+      className={`aegis-plan-card group relative flex h-full cursor-pointer flex-col rounded-3xl border p-5 text-left outline-none transition duration-300 hover:-translate-y-1 hover:border-brand-primary hover:bg-brand-primary/10 focus-visible:border-brand-primary focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
         isSelected
           ? "border-brand-primary bg-brand-primary/15 shadow-2xl shadow-brand-glow/25"
           : plan.highlighted

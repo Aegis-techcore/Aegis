@@ -1,5 +1,3 @@
-import { ShieldIcon } from './Icons';
-
 const sizeClasses = {
   header: 'h-12 w-12 rounded-2xl shadow-lg shadow-brand-glow/20',
   footer: 'h-9 w-9 rounded-xl shadow-md shadow-brand-glow/20',
@@ -14,9 +12,9 @@ const textClasses = {
 
 export default function LogoLink({ variant = 'header', showSlogan = false, className = '' }) {
   return (
-    <a href="/" className={`flex items-center gap-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-primary/60 ${className}`}>
-      <div className={`${sizeClasses[variant] || sizeClasses.header} flex items-center justify-center bg-brand-primary/10 border border-brand-border text-brand-primary`}>
-        <ShieldIcon className="h-6 w-6" />
+    <a href="/" className={`aegis-logo-link aegis-logo-link--${variant} flex items-center gap-3 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-primary/60 ${className}`}>
+      <div className={`${sizeClasses[variant] || sizeClasses.header} aegis-logo-link__mark flex items-center justify-center`}>
+        <img src="/aegis-mark-v2.svg" width={256} height={216} alt="" aria-hidden="true" />
       </div>
       <div>
         <span className={textClasses[variant] || textClasses.header}>Aegis</span>

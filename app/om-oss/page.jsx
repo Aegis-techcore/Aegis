@@ -85,7 +85,7 @@ const promises = [
 
 export default function OmOssPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-brand-bg text-white">
+    <main data-aegis-page="om-oss" className="min-h-screen overflow-x-hidden bg-brand-bg text-white">
       <Header />
 
       <section className="relative isolate overflow-hidden border-b border-brand-border bg-[radial-gradient(circle_at_12%_15%,rgba(6,182,212,0.18),transparent_32%),radial-gradient(circle_at_88%_75%,rgba(59,130,246,0.14),transparent_34%),linear-gradient(135deg,#020617_0%,#07111f_52%,#020617_100%)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
@@ -145,7 +145,7 @@ export default function OmOssPage() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl">
+          <div data-motion="rise" className="relative mx-auto w-full max-w-xl">
             <div className="absolute inset-8 -z-10 rounded-full bg-brand-primary/20 blur-[90px]" />
 
             <div className="glass-effect relative overflow-hidden rounded-[2rem] p-7 sm:p-9">
@@ -248,6 +248,7 @@ export default function OmOssPage() {
             {values.map(({ title, description, icon: Icon }, index) => (
               <article
                 key={title}
+                data-motion="rise"
                 className="group relative overflow-hidden rounded-3xl border border-brand-border bg-slate-950/60 p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-primary/50 hover:bg-brand-primary/5 sm:p-8"
               >
                 <span className="absolute right-6 top-5 font-mono text-5xl font-black text-white/[0.035]">
@@ -287,6 +288,7 @@ export default function OmOssPage() {
               {collaborationSteps.map((step) => (
                 <li
                   key={step.number}
+                  data-motion="rise"
                   className="rounded-3xl border border-brand-border bg-white/[0.025] p-6 transition hover:border-brand-primary/40 hover:bg-brand-primary/5"
                 >
                   <span className="font-mono text-xs font-black tracking-[0.2em] text-brand-primary">
@@ -321,7 +323,7 @@ export default function OmOssPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-brand-border bg-slate-950/70 p-6 shadow-2xl shadow-black/20 sm:p-8">
+          <div data-motion="rise" className="rounded-3xl border border-brand-border bg-slate-950/70 p-6 shadow-2xl shadow-black/20 sm:p-8">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {expertise.map((item) => (
                 <div
@@ -343,7 +345,7 @@ export default function OmOssPage() {
       </section>
 
       <section className="px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-brand-primary/30 bg-[linear-gradient(135deg,rgba(6,182,212,0.16),rgba(15,23,42,0.88)_48%,rgba(59,130,246,0.12))] px-6 py-12 text-center shadow-2xl shadow-brand-glow/10 sm:px-10 sm:py-16 lg:px-16">
+        <div data-motion="rise" className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-brand-primary/30 bg-[linear-gradient(135deg,rgba(6,182,212,0.16),rgba(15,23,42,0.88)_48%,rgba(59,130,246,0.12))] px-6 py-12 text-center shadow-2xl shadow-brand-glow/10 sm:px-10 sm:py-16 lg:px-16">
           <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-2/3 -translate-x-1/2 rounded-full bg-brand-primary/10 blur-[80px]" />
 
           <div className="relative">

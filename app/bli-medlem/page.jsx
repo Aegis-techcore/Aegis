@@ -95,7 +95,7 @@ export default function JoinMembershipPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
+    <main data-aegis-page="bli-medlem" className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(6,182,212,0.18),transparent_34%),#020617] px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col gap-5 border-b border-brand-border pb-8 md:flex-row md:items-center md:justify-between">
           <LogoLink showSlogan />

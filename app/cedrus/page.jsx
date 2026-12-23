@@ -17,7 +17,7 @@ const areas = [
 
 export default function CedrusPage() {
   return (
-    <main className="min-h-screen bg-brand-bg text-white">
+    <main data-aegis-page="cedrus" className="min-h-screen bg-brand-bg text-white">
       <Header />
 
       <section className="border-b border-brand-border px-4 py-20 sm:px-6 lg:px-8">
