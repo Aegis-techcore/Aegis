@@ -169,10 +169,10 @@ test('Next.js dependency is pinned above the patched RCE floor', async () => {
   const packageJson = JSON.parse(await readProjectFile('package.json'));
   const packageLock = JSON.parse(await readProjectFile('package-lock.json'));
 
-  assert.equal(packageJson.dependencies.next, '^16.3.6');
+  assert.equal(packageJson.dependencies.next, '^16.5.3');
   assert.equal(
     packageLock.packages['node_modules/next'].version,
-    '16.3.6'
+    '16.5.3'
   );
 });
 
